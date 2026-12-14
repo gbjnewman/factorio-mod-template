@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a reproducible problem with the mod.
+title: "[Bug]: "
+body:
+  - type: input
+    id: mod-version
+    attributes:
+      label: Mod version
+      placeholder: "1.2.3"
+    validations:
+      required: true
+  - type: input
+    id: factorio-version
+    attributes:
+      label: Factorio version
+      placeholder: "2.1.x"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the smallest reliable reproduction.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log or error
+      description: Remove personal information before posting.
+      render: text
+    validations:
+      required: false

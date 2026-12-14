@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate and package mod
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Factorio-compatible Lua compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends lua5.2
+
+      - name: Check Lua 5.2 syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -d '' lua_files < <(find . -type f -name '*.lua' -not -path './.git/*' -print0)
+          if [[ "${#lua_files[@]}" -eq 0 ]]; then
+            echo "::error::No Lua files found."
+            exit 1
+          fi
+          for file in "${lua_files[@]}"; do
+            luac5.2 -p "$file"
+          done
+
+      - name: Run packaging tests
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+
+      - name: Build and validate Factorio package
+        run: python tools/package_mod.py
+
+      - name: Upload validated mod package
+        uses: actions/upload-artifact@v4
+        with:
+          name: factorio-mod-package
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 14

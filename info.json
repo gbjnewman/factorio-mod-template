@@ -1,0 +1,11 @@
+{
+  "name": "factorio-mod-template",
+  "version": "0.1.0",
+  "title": "Factorio Mod Template",
+  "author": "pybren",
+  "factorio_version": "2.1",
+  "dependencies": [
+    "base >= 2.1"
+  ],
+  "description": "A starter repository for Factorio 2.1 mods."
+}
