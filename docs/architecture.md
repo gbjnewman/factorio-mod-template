@@ -49,9 +49,9 @@ Do not force every mod into the same internal prototype taxonomy.
 
 ## Compatibility
 
-Keep optional-mod integrations isolated from core behaviour. Check that an optional mod or remote interface exists before calling it. Declare dependencies accurately in `info.json`; dependency order can affect when prototypes are available.
+Keep optional-mod integrations isolated from core behaviour. The template uses `compat/` for data-stage or runtime integration modules; load only the relevant module when the optional mod is present. Check that a remote interface exists before calling it.
 
-Avoid scattering mod-name checks throughout unrelated modules. A dedicated compatibility module is appropriate once there are several integrations.
+Declare dependencies accurately in `info.json`; dependency order can affect when prototypes are available. Avoid scattering mod-name checks throughout unrelated modules. A dedicated compatibility module is appropriate once there are several integrations.
 
 ## Save compatibility and migrations
 
