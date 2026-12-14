@@ -5,6 +5,7 @@
 info.json
 changelog.txt
 
+?LICENSE
 ?control.lua
 ?data.lua
 ?settings.lua
@@ -17,9 +18,13 @@ changelog.txt
 ?locale/**/*.cfg
 ?graphics/**/*
 ?sounds/**/*
+?images/**/*
+?compat/**/*.lua
 ?runtime/**/*.lua
 ?prototypes/**/*.lua
+?data/**/*
 ?settings/**/*.lua
+?presets/**/*
 ?migrations/**/*
 ?scenarios/**/*
 ?campaigns/**/*
