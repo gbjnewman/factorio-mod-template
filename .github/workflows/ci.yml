@@ -48,7 +48,7 @@ jobs:
         run: python tools/package_mod.py
 
       - name: Upload validated mod package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: factorio-mod-package
           path: dist/*.zip
