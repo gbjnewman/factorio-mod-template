@@ -24,6 +24,7 @@ The template defaults to Factorio 2.1 and uses `base >= 2.1`. Change those delib
 ```text
 .
 ├── .github/                 # CI, issue forms and pull-request template
+├── compat/                  # Optional-mod integrations (add as needed)
 ├── docs/                    # Architecture, development, release and rationale
 ├── locale/en/               # Player-facing text
 ├── prototypes/              # Optional data-stage modules (add as needed)
@@ -39,7 +40,7 @@ The template defaults to Factorio 2.1 and uses `base >= 2.1`. Change those delib
 └── changelog.txt            # Factorio changelog
 ```
 
-Factorio entry points stay in the repository root. The `runtime/` and `prototypes/` directories are optional places for modules loaded explicitly with `require`; they are not alternative mod roots.
+Factorio entry points stay in the repository root. The `runtime/`, `prototypes/` and `compat/` directories are optional places for modules loaded explicitly with `require`; they are not alternative mod roots.
 
 ## Local checks
 
@@ -78,4 +79,3 @@ CI does **not** publish to the Factorio Mod Portal. Publishing is an explicit re
 - [Release checklist](docs/release.md)
 - [Template design rationale and research](docs/template-design.md)
 - [AI agent instructions](AGENTS.md)
-
