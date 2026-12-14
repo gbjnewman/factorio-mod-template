@@ -15,6 +15,7 @@ from package_mod import PackageError, build_package, read_mod_info, resolve_pack
 
 def create_fixture(root: Path) -> None:
     (root / "locale/en").mkdir(parents=True)
+    (root / "compat").mkdir()
     (root / "info.json").write_text(
         json.dumps(
             {
@@ -42,6 +43,7 @@ def create_fixture(root: Path) -> None:
     (root / "control.lua").write_text("-- runtime\n", encoding="utf-8")
     (root / "runtime").mkdir()
     (root / "runtime/example.lua").write_text("return {}\n", encoding="utf-8")
+    (root / "compat/example.lua").write_text("return {}\n", encoding="utf-8")
     (root / "tests").mkdir()
     (root / "tests/not-for-game.txt").write_text("development only\n", encoding="utf-8")
     (root / ".modfiles").write_text(
@@ -49,7 +51,8 @@ def create_fixture(root: Path) -> None:
         "changelog.txt\n"
         "?control.lua\n"
         "?locale/**/*.cfg\n"
-        "?runtime/**/*.lua\n",
+        "?runtime/**/*.lua\n"
+        "?compat/**/*.lua\n",
         encoding="utf-8",
     )
 
@@ -69,6 +72,7 @@ class PackageTests(unittest.TestCase):
                 self.assertIn("example-mod_1.2.3/info.json", names)
                 self.assertIn("example-mod_1.2.3/control.lua", names)
                 self.assertIn("example-mod_1.2.3/runtime/example.lua", names)
+                self.assertIn("example-mod_1.2.3/compat/example.lua", names)
                 self.assertIn("example-mod_1.2.3/locale/en/base.cfg", names)
                 self.assertFalse(any("/tests/" in name for name in names))
                 self.assertEqual(archive.testzip(), None)
